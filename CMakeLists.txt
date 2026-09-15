@@ -60,3 +60,12 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 # file thin and delegating to src/ is standard practice — it keeps the root
 # focused on project-wide settings only.
 add_subdirectory(src)
+
+# ---------------------------------------------------------------------------
+# Tests
+# ---------------------------------------------------------------------------
+option(PULSE_BUILD_TESTS "Build the unit tests (fetches GoogleTest)" ON)
+if(PULSE_BUILD_TESTS)
+    enable_testing()
+    add_subdirectory(tests)
+endif()
