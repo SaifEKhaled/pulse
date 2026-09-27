@@ -11,6 +11,7 @@
 #include <optional>
 #include <unordered_map>
 #include <cstdint>
+#include <utility>
 
 namespace pulse::storage {
 
@@ -31,6 +32,16 @@ public:
     virtual ~StorageEngine() = default;
 
     virtual Result write(const Point& point) = 0;
+
+    // RFC-001 3.2: batching as a pure performance overload. The default just
+    // loops; engines that can do better (one WAL record, all-or-nothing) override it.
+    virtual Result write_batch(const std::vector<Point>& points) {
+        for (const auto& p : points) {
+            Result r = write(p);
+            if (!r.ok) return r;
+        }
+        return Result::success();
+    }
 
     virtual std::vector<Point> read(
         const std::string& metric,
