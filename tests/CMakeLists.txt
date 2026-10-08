@@ -7,6 +7,8 @@ FetchContent_MakeAvailable(googletest)
 
 add_executable(storage_tests
     test_encoding.cpp
+    test_files.cpp
+    test_engine.cpp
 )
 target_link_libraries(storage_tests PRIVATE storage GTest::gtest_main)
 
