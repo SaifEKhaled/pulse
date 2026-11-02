@@ -60,6 +60,7 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 # file thin and delegating to src/ is standard practice — it keeps the root
 # focused on project-wide settings only.
 add_subdirectory(src)
+add_subdirectory(bench)
 
 # ---------------------------------------------------------------------------
 # Tests
