@@ -43,7 +43,7 @@ dataset: 4.24M power samples, 7,977 jobs) it stores **1.84 bytes per point**,
 8.7x less than raw timestamp + value, and ingests 140k points/s with a synced
 WAL (630k/s without) on a laptop.
 
-Tests: 21, including a randomized test that checks every read against the
+Tests: 22, including a randomized test that checks every read against the
 in-memory reference engine through flushes, reopens, compactions and retention,
 crash-recovery cases (torn WAL, torn batch, leftover files), corruption
 detection, and a multi-threaded stress test. CI builds Release, ASan+UBSan and
