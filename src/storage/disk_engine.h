@@ -24,6 +24,7 @@ struct DiskEngineOptions {
 struct DiskEngineStats {
     std::size_t series = 0, jobs = 0, partitions = 0, segments = 0;
     uint64_t points_on_disk = 0, points_in_memtable = 0, bytes_on_disk = 0;
+    uint64_t timestamp_bytes = 0, value_bytes = 0;  // compressed column sizes
 };
 
 class DiskEngine final : public StorageEngine {

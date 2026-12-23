@@ -534,6 +534,10 @@ DiskEngineStats DiskEngine::stats() const {
         for (const auto& r : refs) {
             s.points_on_disk += r.points;
             s.bytes_on_disk += r.seg->file_size();
+            for (const auto& e : r.seg->series()) {
+                s.timestamp_bytes += e.ts_len;
+                s.value_bytes += e.val_len;
+            }
         }
     }
     s.points_in_memtable = impl_->mem_points;

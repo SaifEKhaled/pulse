@@ -14,3 +14,5 @@ target_link_libraries(storage_tests PRIVATE storage GTest::gtest_main)
 
 include(GoogleTest)
 gtest_discover_tests(storage_tests)
+
+add_test(NAME cli_smoke COMMAND sh ${CMAKE_CURRENT_SOURCE_DIR}/cli_smoke.sh $<TARGET_FILE:pulse>)
